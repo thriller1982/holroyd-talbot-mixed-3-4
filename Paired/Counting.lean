@@ -153,6 +153,7 @@ theorem sample_bound {G : List γ} {T : List τ} {O : List α} (hO : O.Nodup)
     have hm := Nat.mul_le_mul_right O.length hle
     rw [hcollapse] at hm
     apply Nat.le_of_mul_le_mul_left (c := G.length) _ hG
-    simpa [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
+    change G.length * (T.length * count O p) ≤ G.length * (k * O.length)
+    simpa only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm] using hm
 
 end PairSeat

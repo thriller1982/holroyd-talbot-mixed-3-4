@@ -45,13 +45,13 @@ theorem cross_interval_bound {X Y : List (Fin n)} (hx : X.Nodup) (hy : Y.Nodup)
     intro he
     apply hxne
     apply PairSeat.list_nil_of_length_zero
-    rw [← List.length_attach (L := X), he]
+    rw [← List.length_attach (l := X), he]
     rfl
   have hyatt : Y.attach ≠ [] := by
     intro he
     apply hyne
     apply PairSeat.list_nil_of_length_zero
-    rw [← List.length_attach (L := Y), he]
+    rw [← List.length_attach (l := Y), he]
     rfl
   let TX := {a // a ∈ X}
   let TY := {b // b ∈ Y}
