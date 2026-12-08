@@ -9,6 +9,8 @@ Let $T_{p,q}$ have $p\ge1$ three-edge arms and $q\ge1$ four-edge arms, with one 
 - [English paper](paper/paper-en.pdf) · [中文论文](paper/paper-zh.pdf) · [完整证明](PROOF.md)
 - [Literature audit / 文献查新](LITERATURE-AUDIT.md) · [Review / 审查](REVIEW.md) · [Build results / 验收](BUILD-RESULTS.md)
 
+**Cite v1.0.0 / 引用：** [Zenodo DOI 10.5281/zenodo.24989041](https://doi.org/10.5281/zenodo.24989041) · [GitHub Release](https://github.com/thriller1982/holroyd-talbot-mixed-3-4/releases/tag/v1.0.0). The release ZIP is immutable; only the citation files on main were updated after publication.
+
 ## Proof structure and scope
 
 Shortening a four-edge arm gives a rank-preserving three-edge-arm branch and a rank-reducing two-edge-arm branch. Both preserve the same designated leaf. In the mixed two/three-edge base, the same label represents a left endpoint in the unrooted part and a middle vertex in the rooted part. One weight counts both kinds of completion; the Pascal increment from a new complete pair compensates exactly when the rooted contribution drops. At $(p,q,r)=(3,4,4)$ the full leaf stars tie at $1555$, though their two centre-state contributions differ.
