@@ -1,0 +1,9 @@
+# Review / 审查
+
+- **Graph fidelity:** the vertex type has one centre and exactly two, three, or four positions on the relevant arms. The headline graph theorem sets the number of two-edge arms to zero, requires both other arm types to be present, and covers the entire rank interval. Encoding and decoding actual independent sets preserve membership and graph cardinality. The minimum size of a maximal independent set is established in the graph model.
+- **Shortening:** the two branches conserve cardinality even when two distinct sources produce the same image. Exceptional traces and double-source traces are counted disjointly and remain intersecting. The two star slices come from the same specified three-arm leaf.
+- **Two centre states:** original intersection survives until the first quotient; later steps preserve projected rather than necessarily physical intersection after relabeling one coordinate. The proof does not assume the transformed unrooted sets physically intersect the rooted ones.
+- **Exact weights:** completeness and lack of duplicates for the two-centre-state fibres are verified. The loss of a rooted completion at the exceptional boundary is offset by the exact unrooted increment. The final marginal groups by the number of selected two-arm leaves, and the proof sums the complete fixed-leaf fibres rather than two separately optimized contributions.
+- **Prior work:** the cases already known in the literature, the prior contraction method, and the stronger matching bound are credited in the papers and literature audit. A negative search is not an absolute priority claim.
+- **Independent controls:** finite enumeration checks the critical equal full stars and an actual out-of-range failure (43 intersecting sets versus a 39-set short-leaf star), as well as many small exact fibres. The finite checker is independent of the Lean graph encoding and is not a premise in the all-parameter theorem.
+
