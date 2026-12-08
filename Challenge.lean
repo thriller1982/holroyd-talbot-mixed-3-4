@@ -4,7 +4,7 @@ public import Init
 
 @[expose] public section
 
-/-! # The mixed three-/four-arm spider bound
+/-! # The mixed three- and four-arm spider bound
 
 All arm lengths count edges. A length-three arm has vertices t1, t2 and t3
 besides the common centre, and t3 is its leaf. The length-two arms belong
