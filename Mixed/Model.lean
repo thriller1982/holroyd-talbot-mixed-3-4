@@ -1,4 +1,8 @@
-import Paired.Enumeration
+module
+
+public import Paired.Enumeration
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat
@@ -229,4 +233,3 @@ theorem family_good {F : Family n h q} (hr : 1 ≤ r) (hF : F.Nodup)
   · exact hint A hA B hB he
 
 end Mixed
-

@@ -1,6 +1,10 @@
+module
+
 /- Paired-seat lemmas adapted from holroyd-talbot-depth3 (MIT), thriller1982.
    These auxiliary labels are not vertices of the depth-four spider. -/
-import Paired.Circle
+public import Paired.Circle
+
+@[expose] public section
 
 namespace PairSeat
 namespace Circle
@@ -40,13 +44,13 @@ theorem cross_interval_bound {X Y : List (Fin n)} (hx : X.Nodup) (hy : Y.Nodup)
   have hxatt : X.attach ≠ [] := by
     intro he
     apply hxne
-    apply List.length_eq_zero.mp
+    apply PairSeat.list_nil_of_length_zero
     rw [← List.length_attach (L := X), he]
     rfl
   have hyatt : Y.attach ≠ [] := by
     intro he
     apply hyne
-    apply List.length_eq_zero.mp
+    apply PairSeat.list_nil_of_length_zero
     rw [← List.length_attach (L := Y), he]
     rfl
   let TX := {a // a ∈ X}
@@ -145,7 +149,7 @@ theorem cross_interval_bound {X Y : List (Fin n)} (hx : X.Nodup) (hy : Y.Nodup)
     List.length_attach, List.length_range] at hn
   have hpos : 0 < Y.length := by
     cases h : Y.length
-    · exact False.elim (hyne (List.length_eq_zero.mp h))
+    · exact False.elim (hyne (PairSeat.list_nil_of_length_zero h))
     · omega
   have hlo := (spec x₀ y₀).1
   have hhi := (spec x₀ y₀).2.1

@@ -1,7 +1,11 @@
-import Mixed.Maximal
-import Mixed.Normalize
-import Mixed.Shortening
-import Mixed.Weighted
+module
+
+public import Mixed.Maximal
+public import Mixed.Normalize
+public import Mixed.Shortening
+public import Mixed.Weighted
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat (nodup_map_on)
@@ -75,4 +79,3 @@ theorem graph_short_leaf_attains (p q r : Nat) (j : Fin p) :
     rfl⟩
 
 end Mixed
-

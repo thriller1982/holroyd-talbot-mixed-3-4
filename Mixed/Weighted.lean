@@ -1,5 +1,9 @@
-import Mixed.WeightShift
-import Mixed.Completion
+module
+
+public import Mixed.WeightShift
+public import Mixed.Completion
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat
@@ -216,7 +220,7 @@ theorem marginal_exact (r h : Nat) (Q : PairSeat.Config n) (hQ : Pure Q) :
   have size_le (s : Fin h → Bool) : size s ≤ h := by
     change count (indices h) (fun i => s i=true) ≤ h
     rw [count_length]
-    exact Nat.le_trans (by classical exact (List.filter_sublist (indices h)).length_le)
+    exact Nat.le_trans (by classical exact List.filter_sublist.length_le)
       (Nat.le_of_eq (length_indices h))
   let tag := fun s : Fin h → Bool => (⟨size s,Nat.lt_succ_of_le (size_le s)⟩ : Fin (h+1))
   let C := fun b : Fin (h+1) =>
@@ -249,4 +253,3 @@ theorem marginal_exact (r h : Nat) (Q : PairSeat.Config n) (hQ : Pure Q) :
   rw [hcount]
 
 end Mixed
-

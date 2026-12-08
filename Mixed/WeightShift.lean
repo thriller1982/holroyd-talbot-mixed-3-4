@@ -1,4 +1,8 @@
-import Mixed.Projected
+module
+
+public import Mixed.Projected
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat
@@ -410,4 +414,3 @@ theorem closed_pairs_intersect {X : List (Projected n h)} {r : Nat} (hX : Family
 
 end WeightShift
 end Mixed
-

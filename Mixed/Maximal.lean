@@ -1,4 +1,8 @@
-import Mixed.GraphModel
+module
+
+public import Mixed.GraphModel
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat (count indicator total total_const total_add total_mono length_indices indices
@@ -187,4 +191,3 @@ theorem graph_minimum_maximal_independent_rank (n h q : Nat) (hq : 1 ≤ q) :
       omega
 
 end Mixed
-

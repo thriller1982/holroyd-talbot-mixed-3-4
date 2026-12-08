@@ -1,4 +1,8 @@
-import Mixed.Projected
+module
+
+public import Mixed.Projected
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat Config
@@ -749,4 +753,3 @@ theorem normalize_base {F : Family n h 0} (hg : Good F r) (hn : 2*r ≤ n+1) :
   exact ⟨G,hND,hI,hL,fun A hA B hB => proj_final (hP A hA B hB)⟩
 
 end Mixed
-

@@ -1,4 +1,8 @@
-import Mixed.Model
+module
+
+public import Mixed.Model
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat Config
@@ -515,4 +519,3 @@ theorem shorten_star (r : Nat) (hr : 2 ≤ r) (j : Fin n) :
   Shortening.star_step r hr j
 
 end Mixed
-

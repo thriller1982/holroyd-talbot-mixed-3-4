@@ -1,5 +1,9 @@
-import Mixed.Model
-import Paired.Bound
+module
+
+public import Mixed.Model
+public import Paired.Bound
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat
@@ -97,4 +101,3 @@ theorem project_card_le (A : Config n h 0) : (project A).card ≤ A.rank := by
   omega
 
 end Mixed
-

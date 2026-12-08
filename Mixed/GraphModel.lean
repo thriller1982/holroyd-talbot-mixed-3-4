@@ -1,4 +1,8 @@
-import Mixed.Model
+module
+
+public import Mixed.Model
+
+@[expose] public section
 
 namespace Mixed
 open PairSeat (Listing CountingPair mem_countingPair nodup_countingPair indices
@@ -6,21 +10,21 @@ open PairSeat (Listing CountingPair mem_countingPair nodup_countingPair indices
   count indicator nodup_map_on total_map total_countingPair total_add total_append total_cons
   total_congr_on count_congr)
 
-private inductive Pos2 where
+inductive Pos2 where
   | one | two
   deriving DecidableEq
 
-private def Pos2.listing : Listing Pos2 where
+def Pos2.listing : Listing Pos2 where
   items := [.one, .two]
   nodup := by decide
   full := by intro i; cases i <;> decide
 
-private def v2 (p : Fin h × Pos2) : Vertex n h q :=
+def v2 (p : Fin h × Pos2) : Vertex n h q :=
   match p.2 with
   | .one => .s1 p.1
   | .two => .s2 p.1
 
-private def vs2 (n h q : Nat) : List (Vertex n h q) :=
+def vs2 (n h q : Nat) : List (Vertex n h q) :=
   (CountingPair (indices h) Pos2.listing.items).map v2
 
 private theorem vs2_nodup (n h q : Nat) : (vs2 n h q).Nodup := by
@@ -28,22 +32,22 @@ private theorem vs2_nodup (n h q : Nat) : (vs2 n h q).Nodup := by
   intro ⟨i,p⟩ _ ⟨j,s⟩ _ he
   cases p <;> cases s <;> cases he <;> rfl
 
-private inductive Pos3 where
+inductive Pos3 where
   | one | two | three
   deriving DecidableEq
 
-private def Pos3.listing : Listing Pos3 where
+def Pos3.listing : Listing Pos3 where
   items := [.one, .two, .three]
   nodup := by decide
   full := by intro i; cases i <;> decide
 
-private def v3 (p : Fin n × Pos3) : Vertex n h q :=
+def v3 (p : Fin n × Pos3) : Vertex n h q :=
   match p.2 with
   | .one => .t1 p.1
   | .two => .t2 p.1
   | .three => .t3 p.1
 
-private def vs3 (n h q : Nat) : List (Vertex n h q) :=
+def vs3 (n h q : Nat) : List (Vertex n h q) :=
   (CountingPair (indices n) Pos3.listing.items).map v3
 
 private theorem vs3_nodup (n h q : Nat) : (vs3 n h q).Nodup := by
@@ -51,23 +55,23 @@ private theorem vs3_nodup (n h q : Nat) : (vs3 n h q).Nodup := by
   intro ⟨i,p⟩ _ ⟨j,s⟩ _ he
   cases p <;> cases s <;> cases he <;> rfl
 
-private inductive Pos4 where
+inductive Pos4 where
   | one | two | three | four
   deriving DecidableEq
 
-private def Pos4.listing : Listing Pos4 where
+def Pos4.listing : Listing Pos4 where
   items := [.one, .two, .three, .four]
   nodup := by decide
   full := by intro i; cases i <;> decide
 
-private def v4 (p : Fin q × Pos4) : Vertex n h q :=
+def v4 (p : Fin q × Pos4) : Vertex n h q :=
   match p.2 with
   | .one => .q1 p.1
   | .two => .q2 p.1
   | .three => .q3 p.1
   | .four => .q4 p.1
 
-private def vs4 (n h q : Nat) : List (Vertex n h q) :=
+def vs4 (n h q : Nat) : List (Vertex n h q) :=
   (CountingPair (indices q) Pos4.listing.items).map v4
 
 private theorem vs4_nodup (n h q : Nat) : (vs4 n h q).Nodup := by
@@ -114,7 +118,7 @@ theorem vertices_nodup (n h q : Nat) : (vertices n h q).Nodup := by
       · obtain ⟨⟨_,j⟩,_,rfl⟩ := List.mem_map.mp hy
         cases i <;> cases j <;> cases he
 
-def VertexSet (n h q : Nat) := Vertex n h q → Prop
+abbrev VertexSet (n h q : Nat) := Vertex n h q → Prop
 
 def IndependentSet (S : VertexSet n h q) : Prop := ∀ u v, S u → S v → ¬ Edge u v
 
@@ -322,4 +326,3 @@ theorem vertexStar_mem (r : Nat) (v : Vertex n h q) (A : VertexSet n h q) :
     exact List.mem_map.mpr ⟨encode A,hm,funext fun u => propext (encode_has A hi u)⟩
 
 end Mixed
-
