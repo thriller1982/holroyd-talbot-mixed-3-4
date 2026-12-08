@@ -214,7 +214,7 @@ theorem rank_vertexCard (A : Config n h q) (hi : A.Independent) :
   rw [total_cons, total_append, total_append, hc, h2, h3, h4]
   omega
 
-private noncomputable def readArm (a b c d : Prop) : Arm := by
+noncomputable def readArm (a b c d : Prop) : Arm := by
   classical
   exact if a then if c then .ac else if d then .al else .a
     else if b then if d then .bl else .b

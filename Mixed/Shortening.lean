@@ -20,22 +20,22 @@ private theorem config_ext {A B : Config n h q}
   cases funext hq
   rfl
 
-private def down3 : Arm → Arm
+def down3 : Arm → Arm
   | .leaf => .c
   | .al => .ac
   | x => x
 
-private def down2 : Arm → Arm
+def down2 : Arm → Arm
   | .al => .a
   | .bl => .b
   | _ => .empty
 
-private def up2 : Arm → Arm
+def up2 : Arm → Arm
   | .a => .al
   | .b => .bl
   | _ => .leaf
 
-private def first (A : Config n h (q+1)) : Arm := A.quad 0
+def first (A : Config n h (q+1)) : Arm := A.quad 0
 
 def long (A : Config n h (q+1)) : Config (n+1) h q :=
   ⟨A.centre, A.short, Fin.cases (down3 (first A)) A.triple, fun i => A.quad i.succ⟩

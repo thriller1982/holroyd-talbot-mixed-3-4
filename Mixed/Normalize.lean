@@ -381,8 +381,15 @@ private theorem shrink_root (k : Site n h) {F : Family n h 0}
       · have hb := (near_eligible B (hg.2.1 B hB).1 k).mpr hBN
         obtain ⟨v,hvA,hvB⟩ := hg.2.2 A hA (nearMove k B) (hs k B hB hb)
         rcases (near_mem k B hb v).mp hvB with H | ⟨H,hvB'⟩
-        · subst v; exact False.elim ((flags_root A k ha).1 |> fun hf => by
-            exact (by cases k <;> simpa [flag,getSite,farV,Config.Has] using hf : ¬ A.Has (farV k)) hvA)
+        · subst v
+          have hf := (flags_root A k ha).1
+          cases k with
+          | inl i =>
+            have hm : (A.short i).hasB := by simpa [farV, Config.Has] using hvA
+            simp [flag, getSite, hm] at hf
+          | inr i =>
+            have hm : (A.triple i).hasC := by simpa [farV, Config.Has] using hvA
+            simp [flag, getSite, hm] at hf
         · exact ⟨v,root_mem_keep k A ha v (fun he => hBC (by subst v; exact hvB')) H hvA,hvB'⟩
       · obtain ⟨v,hvA,hvB⟩ := hg.2.2 A hA B hB
         exact ⟨v,root_mem_keep k A ha v (fun he => hBC (by subst v; exact hvB)) (fun he => hBN (he ▸ hvB)) hvA,hvB⟩
